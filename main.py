@@ -7,8 +7,8 @@ to /output/entry.txt.
 import os
 
 ENTRY = (
-    "My assistant reminds me to drink water, stretch, and call Mom. "
-    "I've officially outsourced being a functioning adult to autocomplete."
+    "My AI finishes my sentences, emails, and grocery lists — "
+    "I'm basically its emotional support human with a charging cable."
 )
 
 
@@ -25,7 +25,7 @@ def main() -> None:
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
-        fh.write(entry + "\n")
+        fh.write(entry)
 
 
 if __name__ == "__main__":
