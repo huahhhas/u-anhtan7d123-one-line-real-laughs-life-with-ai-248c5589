@@ -12,13 +12,20 @@ ENTRY = (
 )
 
 
+def validate(entry: str) -> str:
+    """Enforce the gate: 1-140 characters, not only white space."""
+    cleaned = entry.strip()
+    if not 1 <= len(cleaned) <= 140:
+        raise ValueError(f"entry must be 1-140 characters, got {len(cleaned)}")
+    return cleaned
+
+
 def main() -> None:
-    # Gate: UTF-8 text of 1 to 140 characters, not only white space.
-    assert ENTRY.strip() and len(ENTRY) <= 140, len(ENTRY)
+    entry = validate(ENTRY)
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
-        fh.write(ENTRY + "\n")
+        fh.write(entry + "\n")
 
 
 if __name__ == "__main__":
